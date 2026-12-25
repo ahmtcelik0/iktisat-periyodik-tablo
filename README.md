@@ -7,6 +7,7 @@ Canlı: https://iktisat-periyodik-tablo.celik.dev
 - Önizleme: `python araclar/sunucu.py`
 - Denetim: `node araclar/sayim.js` (satırlar dolu mu), `python araclar/dogrula.py` (yıllar, Wikidata)
 - Her ekimde: `python araclar/nobel.py`
+- Posterler: `paletler.js` renkleri, `araclar/afis.css` düzeni tutar. Veri, palet ya da düzen değişince sunucu açıkken `python araclar/afis.py` hepsini yeniden üretir (`python araclar/afis.py pastel-koyu` yalnızca birini). Çıktı `indir/` klasörüdür; depoda yoktur, yayından önce üretilmiş olmalı
 - Yayın: `python araclar/surum.py`, sonra `npx wrangler deploy`
 
 ## Görseller

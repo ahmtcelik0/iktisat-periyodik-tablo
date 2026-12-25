@@ -179,6 +179,53 @@ $("k-sonra").addEventListener("click", () => ac(acik + 1));
 $("k-kapat").addEventListener("click", () => kart.close());
 $("bilgi-ac").addEventListener("click", () => $("bilgi").showModal());
 $("bilgi-kapat").addEventListener("click", () => $("bilgi").close());
+
+// Poster indirme: dosyalar hazırdır (araclar/afis.py üretir), burada yalnızca seçilen dosyanın adresi kurulur.
+const SECENEK = {
+  palet: Object.entries(PALETLER).map(([k, p]) => [k, p.ad]),
+  zemin: [["acik", "Açık"], ["koyu", "Koyu"]],
+  boy: [["a4", "A4", "21 × 30 cm"], ["a3", "A3", "30 × 42 cm"], ["a2", "A2", "42 × 59 cm"], ["a1", "A1", "59 × 84 cm"], ["50x70", "50 × 70", "cm, çerçeve boyu"], ["4k", "Ekran", "4K duvar kâğıdı"]],
+  tur: [["pdf", "PDF", "baskı için"], ["png", "PNG", "yüksek kalite"], ["jpg", "JPG", "küçük dosya"]],
+};
+const secilen = { palet: "klasik", zemin: "acik", boy: "a3", tur: "pdf" };
+for (const [grup, liste_] of Object.entries(SECENEK)) $(`p-${grup}`).append(...liste_.map(([deger, ad, alt]) => {
+  const l = document.createElement("label"), g = Object.assign(document.createElement("input"), { type: "radio", name: grup, value: deger });
+  l.append(g, ad);
+  if (alt) l.append(Object.assign(document.createElement("small"), { textContent: alt }));
+  if (grup === "palet") l.append(Object.assign(document.createElement("span"), { className: "p-serit" }));
+  return l;
+}));
+function posterYaz() {
+  const { palet, zemin, boy } = secilen, ekran = boy === "4k";
+  for (const g of $("p-form").elements) if (g.type === "radio") {
+    if (g.name === "tur") g.disabled = ekran && g.value !== "png";
+    g.checked = g.value === (ekran && g.name === "tur" ? "png" : secilen[g.name]);
+    if (g.name === "palet") {
+      const p = PALETLER[g.value], z = p[zemin], serit = g.parentElement.querySelector(".p-serit");
+      serit.style.background = z.zemin;
+      serit.replaceChildren(...(z.renk ?? p.renk).map((r) => { const i = document.createElement("i"); i.style.borderColor = r; if (!p.cizgi) i.style.background = r; return i; }));
+    }
+  }
+  const tur = ekran ? "png" : secilen.tur, dosya = `iktisat-periyodik-tablo-${palet}-${zemin}-${boy}.${tur}`, bayt = INDIR.boy[dosya];
+  $("p-resim").src = `indir/onizleme-${palet}-${zemin}.webp?v=${INDIR.v}`;
+  $("p-indir").href = `indir/${dosya}?v=${INDIR.v}`;
+  $("p-indir").download = dosya;
+  $("p-indir").lastElementChild.textContent = `${tur.toUpperCase()} indir (${bayt < 1e6 ? `${Math.round(bayt / 1e3)} KB` : `${(bayt / 1e6).toLocaleString("tr", { maximumFractionDigits: 1 })} MB`})`;
+  $("p-not").textContent = [
+    ekran ? "3840 × 2160 piksel. Bilgisayar ekranı için, alttaki fikir listesi yoktur."
+      : boy === "a4" ? "A4'te alttaki fikir listesi çok küçük kalır. Duvara asacaksan en az A3 seç." : "Altta herkesin ana fikri yazar.",
+    ekran ? "" : tur === "pdf" ? "PDF her boyda keskin basılır, baskıcıya bunu götür." : tur === "png" ? "300 dpi, baskıya uygun." : "150 dpi, paylaşmak ve ekranda bakmak için.",
+    !ekran && zemin === "koyu" ? "Koyu zemin çok mürekkep harcar." : !ekran && palet === "cizgi" ? "Kutuların içi boş olduğu için az mürekkep harcar." : "",
+  ].filter(Boolean).join(" ");
+}
+$("p-form").addEventListener("change", (e) => { secilen[e.target.name] = e.target.value; posterYaz(); });
+$("p-form").addEventListener("submit", (e) => e.preventDefault());
+$("indir-ac").addEventListener("click", () => {
+  secilen.zemin = document.documentElement.dataset.tema === "karanlik" ? "koyu" : "acik";
+  posterYaz();
+  $("indir").showModal();
+});
+$("indir-kapat").addEventListener("click", () => $("indir").close());
 kart.addEventListener("keydown", (e) => {
   if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
   if (e.key === "ArrowLeft") ac(acik - 1);
@@ -190,7 +237,7 @@ kart.addEventListener("close", () => {
 });
 // Safari `closedby` bilmiyor: kartın dışına basınca elle kapat.
 if (!("closedBy" in HTMLDialogElement.prototype)) {
-  for (const p of [kart, $("bilgi")]) p.addEventListener("click", (e) => {
+  for (const p of [kart, $("bilgi"), $("indir")]) p.addEventListener("click", (e) => {
     if (e.target !== p) return;
     const r = p.getBoundingClientRect();
     if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) p.close();

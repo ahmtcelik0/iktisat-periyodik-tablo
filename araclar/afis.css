@@ -1,0 +1,28 @@
+/* Poster düzeni: site sayfasının üstüne biner (araclar/afis.py ekler). --w ve --h kâğıdın ölçüsü, --k kutunun kenarı. */
+@page { size: var(--w) var(--h); margin: 0; }
+html.afis { --bosluk: calc(.045 * var(--k)); background: var(--zemin) !important; }
+.afis body { width: var(--w); height: var(--h); overflow: hidden; }
+.afis main { padding: 0; height: 100%; }
+.afis .levha { --k: inherit; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; position: relative; }
+.afis.dizinli .levha { justify-content: flex-start; padding-top: calc(.62 * var(--k)); }
+.afis .tablo { flex: none; padding: 0; }
+.afis .ust { position: relative; flex: none; }
+.afis .baslik { position: absolute; top: 0; left: 0; margin-left: var(--sol); }
+.afis .baslik h1 { font-size: calc(.62 * var(--k)); }
+.afis .baslik p { font-size: calc(.25 * var(--k)); }
+.afis .suzgec { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: calc(.13 * var(--k)) calc(.45 * var(--k)); margin-top: calc(.24 * var(--k)); }
+.afis .suzgec button { border: 0; padding: 0; min-height: 0; font-size: calc(.25 * var(--k)); }
+.afis .suzgec .nobel::before { width: calc(.32 * var(--k)); height: calc(.32 * var(--k)); margin: calc(-.03 * var(--k)); }
+.afis .suzgec .diger { display: none; }
+.afis .donem { font-size: calc(.18 * var(--k)); padding-right: calc(.12 * var(--k)); }
+.afis .tr-ilk { translate: 0 calc(.14 * var(--k)); }
+.afis .odul::after { box-shadow: none; }
+.afis.cizgi .kutu { background: none; color: var(--murekkep); border: calc(.045 * var(--k)) solid var(--renk); padding: 2cqi 4cqi; }
+.afis.cizgi .kutu b { color: var(--renk); }
+.afis.cizgi .kutu .ad { font-size: min(14.5cqi, 140cqi / var(--harf)); }
+.dizin { flex: none; width: calc(21.25 * var(--k) + 20 * var(--bosluk)); margin-top: calc(.5 * var(--k)); columns: 7; column-gap: calc(.32 * var(--k)); line-height: 1.24; }
+.dizin h2 { font-size: 1.05em; font-weight: 600; margin: .75em 0 .15em; break-after: avoid; }
+.dizin h2:first-child { margin-top: 0; }
+.dizin p { break-inside: avoid; padding-left: .8em; text-indent: -.8em; }
+.dizin b { font-weight: 600; }
+.imza { position: absolute; bottom: calc(.3 * var(--k)); right: calc((var(--w) - 21.25 * var(--k) - 20 * var(--bosluk)) / 2); font-size: calc(.17 * var(--k)); }

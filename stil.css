@@ -130,7 +130,7 @@ h1 { font: 400 clamp(1.9rem, 8.5vw, 3rem)/1.02 "Archivo Black", sans-serif; lett
   .suzgec button::before { width: 15px; height: 15px; }
   .suzgec .nobel::before { width: 20px; height: 20px; }
   .suzgec .ikon { width: 17px; height: 17px; }
-  .arac { grid-area: 1 / 2; margin: 0; width: clamp(240px, 32vw, 340px); }
+  .arac { grid-area: 1 / 2; margin: 0; width: clamp(276px, 34vw, 360px); }
   .arac input, .arac button { min-height: 36px; }
   .arac button { width: 36px; }
   .arac input { font-size: .92rem; }
@@ -160,7 +160,7 @@ h1 { font: 400 clamp(1.9rem, 8.5vw, 3rem)/1.02 "Archivo Black", sans-serif; lett
   .suzgec button { min-height: calc(.46 * var(--k)); gap: calc(.1 * var(--k)); padding: 0 calc(.13 * var(--k)) 0 calc(.08 * var(--k)); font-size: calc(.225 * var(--k)); }
   .suzgec button::before { width: calc(.26 * var(--k)); height: calc(.26 * var(--k)); }
   .suzgec .nobel::before, .suzgec .ikon { width: calc(.34 * var(--k)); height: calc(.34 * var(--k)); }
-  .arac { grid-area: 1 / 1; z-index: 1; align-self: start; margin-left: calc(var(--sol) + var(--en) - 4 * var(--k)); width: calc(4 * var(--k)); }
+  .arac { grid-area: 1 / 1; z-index: 1; align-self: start; margin-left: calc(var(--sol) + var(--en) - 4.5 * var(--k)); width: calc(4.5 * var(--k)); }
   .arac input, .arac button { min-height: calc(.55 * var(--k)); }
   .arac button { width: calc(.55 * var(--k)); }
   .arac input { font-size: calc(.225 * var(--k)); padding: 0 4px 0 calc(.5 * var(--k)); }
@@ -175,10 +175,40 @@ dialog {
 dialog:modal { overscroll-behavior: contain; }
 .not { padding: 22px 26px 26px; }
 .not h2 { font-size: 1.25rem; font-weight: 600; margin-top: 1.5rem; }
-#bilgi-ad { margin-top: 0; }
+#bilgi-ad, #indir-ad { margin-top: 0; }
 .not p { margin-top: .5rem; }
 .not a { color: inherit; }
-#bilgi-kapat { position: sticky; top: 0; float: right; width: 40px; height: 40px; display: grid; place-items: center; padding: 0; background: var(--kagit); border: 2px solid var(--cizgi); }
+.kapat { position: sticky; top: 0; float: right; width: 40px; height: 40px; display: grid; place-items: center; padding: 0; background: var(--kagit); border: 2px solid var(--cizgi); }
+/* Poster indirme penceresi */
+#indir { width: min(760px, calc(100vw - 24px)); }
+#p-resim { display: block; width: 100%; height: auto; margin-top: 14px; border: 1px solid var(--cizgi); }
+#p-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 14px 24px; margin-top: 16px; }
+#p-form fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+#p-form .p-palet { grid-column: 1 / -1; }
+#p-form legend { padding: 0; margin-bottom: 6px; font-weight: 600; }
+#p-form fieldset div { display: flex; flex-wrap: wrap; gap: 6px; }
+#p-form label { position: relative; display: grid; place-content: center; min-height: 44px; padding: 5px 12px; border: 2px solid var(--cizgi); line-height: 1.2; cursor: pointer; }
+#p-form label:hover { border-color: var(--murekkep); }
+#p-form label:has(:checked) { border-color: var(--murekkep); background: var(--murekkep); color: var(--kagit); }
+#p-form label:has(:disabled) { opacity: .4; cursor: not-allowed; border-color: var(--cizgi); }
+#p-form label:has(:focus-visible) { outline: 3px solid var(--murekkep); outline-offset: 2px; }
+#p-form input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: inherit; }
+#p-form small { font-size: .8rem; }
+#p-form .p-palet label { flex: 1 1 110px; gap: 5px; place-content: center stretch; text-align: center; }
+.p-serit { display: flex; padding: 4px; gap: 2px; }
+.p-serit i { flex: 1; height: 16px; border: 2px solid; }
+#p-not { margin-top: 14px; min-height: 3.1em; }
+#p-indir { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 50px; margin-top: 8px; padding: 0 16px; background: var(--murekkep); color: var(--kagit); font-weight: 600; text-decoration: none; position: sticky; bottom: 0; box-shadow: 0 26px 0 var(--kagit), 0 -8px 0 var(--kagit); }
+#p-indir:hover { text-decoration: underline; }
+#indir { scroll-padding-bottom: 60px; } /* yapışık düğme klavyeyle gelinen seçeneği örtmesin */
+@media (min-width: 860px) {
+  #indir { width: min(1080px, calc(100vw - 24px)); }
+  #indir[open] { display: grid; grid-template: auto auto auto 1fr / minmax(0, 1.25fr) minmax(0, 1fr); column-gap: 28px; }
+  #indir > * { grid-column: 1; }
+  #indir .kapat { grid-area: 1 / 2; justify-self: end; float: none; z-index: 1; }
+  #p-form { grid-area: 2 / 2 / 5 / 3; grid-template-columns: minmax(0, 1fr); align-content: start; margin-top: 10px; }
+  #p-indir { align-self: start; }
+}
 dialog::backdrop { background: rgb(5 12 22 / .6); overflow: hidden; overscroll-behavior: contain; }
 .k-kutu { container-type: inline-size; background: var(--renk); color: var(--kutu-yazi); grid-row: 1 / 3; display: flex; flex-direction: column; }
 .k-kutu img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }

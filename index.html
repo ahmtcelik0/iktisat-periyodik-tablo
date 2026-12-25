@@ -23,7 +23,7 @@
 </script>
 <link rel="icon" href="simge.svg" type="image/svg+xml">
 <link rel="preload" href="font/archivo-black.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="stil.css?v=96fd09e4">
+<link rel="stylesheet" href="stil.css?v=78236e55">
 </head>
 <body>
 <svg class="simgeler" aria-hidden="true">
@@ -35,6 +35,7 @@
   <symbol id="i-sol" viewBox="0 0 24 24"><path d="m14.5 5-7 7 7 7"/></symbol>
   <symbol id="i-sag" viewBox="0 0 24 24"><path d="m9.5 5 7 7-7 7"/></symbol>
   <symbol id="i-soru" viewBox="0 0 24 24"><path d="M8.300 9a3.800 3.800 0 1 1 5.600 3.300c-1.300.75-1.900 1.500-1.900 2.900M12 19.300v.1"/></symbol>
+  <symbol id="i-indir" viewBox="0 0 24 24"><path d="M12 3.500v11.500M7 10.500l5 5 5-5M4 20h16"/></symbol>
   <symbol id="i-kapat" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
 </svg>
 <main>
@@ -47,7 +48,8 @@
       <div class="suzgec" id="suzgec" role="group" aria-label="Alana göre vurgula"></div>
     </header>
     <div class="arac">
-      <label class="ara"><svg class="ikon" aria-hidden="true"><use href="#i-ara"/></svg><input type="search" id="ara" placeholder="İsim ya da konu ara" aria-label="İsim ya da konu ara" autocomplete="off" spellcheck="false"></label>
+      <label class="ara"><svg class="ikon" aria-hidden="true"><use href="#i-ara"/></svg><input type="search" id="ara" placeholder="İsim, konu" aria-label="İsim ya da konu ara" autocomplete="off" spellcheck="false"></label>
+      <button type="button" id="indir-ac" aria-label="Posteri indir" title="Posteri indir"><svg class="ikon" aria-hidden="true"><use href="#i-indir"/></svg></button>
       <button type="button" id="bilgi-ac" aria-label="Tablo nasıl okunur?" title="Tablo nasıl okunur?"><svg class="ikon" aria-hidden="true"><use href="#i-soru"/></svg></button>
       <button type="button" id="tema" aria-label="Karanlık tema" title="Karanlık tema"><svg class="ikon gunes" aria-hidden="true"><use href="#i-gunes"/></svg><svg class="ikon ay" aria-hidden="true"><use href="#i-ay"/></svg></button>
     </div>
@@ -81,8 +83,21 @@
     <button type="button" id="k-kapat"><svg class="ikon" aria-hidden="true"><use href="#i-kapat"/></svg>Kapat</button>
   </div>
 </dialog>
+<dialog class="not" id="indir" closedby="any" aria-labelledby="indir-ad">
+  <button type="button" class="kapat" id="indir-kapat" aria-label="Kapat" title="Kapat"><svg class="ikon" aria-hidden="true"><use href="#i-kapat"/></svg></button>
+  <h2 id="indir-ad">Posteri indir</h2>
+  <img id="p-resim" alt="Seçilen renklerle posterin önizlemesi" width="840" height="594">
+  <form id="p-form">
+    <fieldset class="p-palet"><legend>Renkler</legend><div id="p-palet"></div></fieldset>
+    <fieldset><legend>Zemin</legend><div id="p-zemin"></div></fieldset>
+    <fieldset><legend>Boyut</legend><div id="p-boy"></div></fieldset>
+    <fieldset><legend>Dosya</legend><div id="p-tur"></div></fieldset>
+  </form>
+  <p id="p-not" role="status"></p>
+  <a id="p-indir" download><svg class="ikon" aria-hidden="true"><use href="#i-indir"/></svg><span></span></a>
+</dialog>
 <dialog class="not" id="bilgi" closedby="any" aria-labelledby="bilgi-ad">
-    <button type="button" id="bilgi-kapat" aria-label="Kapat" title="Kapat"><svg class="ikon" aria-hidden="true"><use href="#i-kapat"/></svg></button>
+    <button type="button" class="kapat" id="bilgi-kapat" aria-label="Kapat" title="Kapat"><svg class="ikon" aria-hidden="true"><use href="#i-kapat"/></svg></button>
     <h2 id="bilgi-ad">Tablo nasıl okunur?</h2>
     <p>Her kutu bir iktisatçıdır. Kutunun rengi alanını, üstündeki yıl en önemli eserinin ilk yayımlandığı yılı gösterir. Kişinin hangi satırda duracağını bu yıl belirler.</p>
     <p>Aynı satırda yan yana duranlar aynı alandandır. Kimyadakinin aksine sütunların ayrı bir anlamı yoktur.</p>
@@ -99,6 +114,8 @@
 <script src="veri.js?v=cffcf811"></script>
 <script src="nobel.js?v=b7b28504"></script>
 <script src="ek.js?v=b6583f59"></script>
-<script src="uygulama.js?v=a1ad7dd8"></script>
+<script src="paletler.js?v=d5dcaefe"></script>
+<script src="indir-liste.js?v=4e065bf6"></script>
+<script src="uygulama.js?v=5df47988"></script>
 </body>
 </html>
