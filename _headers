@@ -1,7 +1,8 @@
+# cloudflareinsights: Cloudflare'ın çerezsiz ziyaretçi sayacı, sayfaya kendiliğinden eklenir
 # Arama motorları bu siteyi dizine almasın; dizinde yalnızca celik.dev olsun
 /*
   X-Robots-Tag: noindex
-  Content-Security-Policy: default-src 'none'; script-src 'self' 'sha256-TtRF5ujG35IWNFM2LmkY/15xpKeoP5HYjGzzoRL3/DM='; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'none'; script-src 'self' https://static.cloudflareinsights.com 'sha256-TtRF5ujG35IWNFM2LmkY/15xpKeoP5HYjGzzoRL3/DM='; style-src 'self'; img-src 'self'; connect-src 'self' https://cloudflareinsights.com; font-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
   Referrer-Policy: strict-origin-when-cross-origin
