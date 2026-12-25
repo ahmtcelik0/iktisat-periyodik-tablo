@@ -8,7 +8,7 @@ const kimlik = (k) => sade(k.ad);
 const yilYaz = (y) => y < 0 ? `MÖ ${-y}` : `${y}`;
 const yilAraligi = (d) => d.bas < 1000 ? `${d.son} ve öncesi` : d.son === 2100 ? `${d.bas} ve sonrası` : `${d.bas}–${d.son}`;
 
-// Telefonda 10 sütun vardır (--dar), geniş ekranda 20 (--sut). İlk üç satır periyodik tablodaki gibi iki yana dağılır (2 + 6), ortaya başlık girer. Öbür satırlar soldan dolar.
+// 20 sütun vardır. İlk üç satır periyodik tablodaki gibi iki yana dağılır (2 + 6), ortaya başlık girer. Öbür satırlar soldan dolar.
 const SUTUN = { 8: [1, 2, 15, 16, 17, 18, 19, 20] };
 const liste = []; // ekrandaki sırayla herkes: { k, donem, dugme }
 
@@ -30,7 +30,6 @@ function satirCiz(donem, kisiler, sat, ekSinif) {
     const hucre = document.createElement("div");
     hucre.className = `hucre ${ekSinif}`;
     hucre.setAttribute("role", "gridcell");
-    if (kisiler.length === 8) hucre.style.setProperty("--dar", i < 2 ? i + 1 : i + 3);
     hucre.style.setProperty("--sut", (SUTUN[kisiler.length]?.[i] ?? i + 1) + 1);
     const dugme = document.createElement("button");
     dugme.type = "button";
@@ -99,7 +98,14 @@ const digerDugme = Object.assign(document.createElement("button"), { type: "butt
 digerDugme.addEventListener("click", () => { diger = !diger; vurgula(); });
 $("suzgec").append(digerDugme);
 vurgula();
-$("ara").addEventListener("input", (e) => { aranan = e.target.value; vurgula(); });
+$("ara").addEventListener("input", (e) => {
+  aranan = e.target.value;
+  vurgula();
+  // Telefonda bulunan kişi ekranın dışında kalabilir: hiçbiri görünmüyorsa tablo ilkine kayar.
+  const levha = document.querySelector(".levha"), bulunan = liste.filter((x) => x.dugme.classList.contains("secili")).map((x) => x.dugme.getBoundingClientRect());
+  if (!sade(aranan) || !bulunan.length || levha.scrollWidth <= levha.clientWidth || bulunan.some((r) => r.left >= 60 && r.right <= innerWidth)) return;
+  levha.scrollBy({ left: bulunan[0].left + bulunan[0].width / 2 - innerWidth / 2, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+});
 $("ara").addEventListener("keydown", (e) => {
   if (e.key !== "Enter" || !sade(aranan)) return;
   const no = liste.findIndex((x) => x.dugme.classList.contains("secili"));

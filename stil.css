@@ -32,7 +32,7 @@
   color-scheme: dark;
 }
 *, *::before { box-sizing: border-box; }
-html { background: var(--zemin); color: var(--murekkep); -webkit-text-size-adjust: 100%; }
+html { background: var(--zemin); color: var(--murekkep); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 body { margin: 0; font: 400 1rem/1.55 Outfit, system-ui, sans-serif; }
 main { max-width: 1720px; margin: 0 auto; padding: 16px; }
 h1, h2, p { margin: 0; }
@@ -53,21 +53,35 @@ h1 { font: 400 clamp(1.9rem, 8.5vw, 3rem)/1.02 "Archivo Black", sans-serif; lett
 .suzgec button[aria-pressed="true"] { border-color: var(--murekkep); background: var(--kagit); }
 .durum:empty, .durum:not(:empty) + p { display: none; } /* süzgeç açıkken sonuç sayısı açıklamanın yerine geçer, satırlar kaymaz */
 
-/* Telefon: aynı tablonun 10 sütunlu dar hali. Her dönem iki sıraya bölünür, ilk üç dönemin ortası boş kalır. */
-.satir { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 2px; margin-top: 7px; }
-.donem { grid-column: 1 / -1; font-size: .78rem; line-height: 1.2; font-weight: 600; }
-.donem span { font-weight: 400; margin-left: .5em; }
-.hucre { grid-column: var(--dar, auto); }
-.tr-ilk.donem { margin-top: 6px; }
+/* Tablo her ekranda aynı: dönem adı + 20 sütun. --k kare kutunun kenarıdır, ekrana göre aşağıda seçilir. */
+.tablo { display: grid; gap: var(--bosluk); grid-template-columns: calc(1.25 * var(--k)) repeat(20, var(--k)); grid-auto-rows: var(--k); padding-bottom: 8px; }
+.satir { display: contents; }
+.hucre { grid-row: var(--sat); grid-column: var(--sut); }
+.donem { grid-row: var(--sat); grid-column: 1; padding-right: 6px; align-self: center; text-align: right; font-size: clamp(7.5px, .19 * var(--k), 1.1rem); line-height: 1.12; font-weight: 600; }
+.donem span { display: block; font-size: .92em; font-weight: 400; }
+.tr-ilk { translate: 0 8px; }
+.oneri { display: none; }
+
+/* Telefon: bilgisayardaki tablonun aynısı, boyu ekrana sığar, yana kaydırılır. Başlık, arama ve not yerinde kalır; süzgeç ilk üç satırın boşluğundadır. */
 @media screen and (max-width: 699.98px) {
-  main { padding: 12px 8px 20px; }
-  .levha { display: grid; grid-template-columns: minmax(0, 1fr); }
+  main { padding: 10px 0; }
+  .levha {
+    --k: max(46px, (100svh - 172px - min(6.7vw, 2.6rem)) / 10); --gen: calc(100vw - 16px);
+    display: grid; grid-template-columns: max-content; row-gap: 8px; overflow-x: auto; overscroll-behavior-x: contain; scroll-padding-left: calc(1.25 * var(--k) + var(--bosluk));
+  }
   .baslik { display: contents; }
-  h1 { font-size: min(6.7vw, 2.6rem); white-space: nowrap; }
-  .arac { order: 1; }
-  .baslik p { order: 2; font-size: .92rem; line-height: 1.35; }
-  .tablo { order: 3; }
-  .suzgec { order: 4; }
+  h1, .arac, .baslik .durum, .baslik .oneri { grid-column: 1; position: sticky; left: 8px; width: var(--gen); max-width: none; margin: 0; }
+  h1 { grid-row: 1; font-size: min(6.6vw, 2.6rem); white-space: nowrap; }
+  .arac { grid-row: 2; }
+  .baslik :is(.durum, .oneri) { grid-row: 3; height: 2.6em; font-size: min(.88rem, 3.6vw); line-height: 1.3; overflow: hidden; }
+  .oneri { display: block; }
+  .durum:not(:empty) ~ .oneri { visibility: hidden; }
+  .tablo, .baslik .aciklama, .suzgec { grid-row: 4; grid-column: 1; }
+  .tablo { padding-right: 8px; }
+  .baslik .aciklama, .suzgec { display: block; z-index: 1; align-self: start; margin: calc(.1 * var(--k)) 0 0 calc(3.55 * var(--k) + 3 * var(--bosluk)); width: calc(11.4 * var(--k) + 11 * var(--bosluk)); max-width: none; font-size: calc(.26 * var(--k)); line-height: 1.3; }
+  .suzgec { display: grid; grid-template-columns: repeat(5, 1fr); grid-auto-rows: calc(1.05 * var(--k)); margin-top: calc(.72 * var(--k)); }
+  .suzgec button { min-height: 0; font-size: calc(.25 * var(--k)); }
+  .donem { position: sticky; left: 0; z-index: 2; align-self: stretch; display: grid; align-content: center; padding-left: 4px; background: var(--zemin); box-shadow: 0 0 0 var(--bosluk) var(--zemin); }
 }
 .hucre { container-type: inline-size; display: grid; min-width: 0; }
 .kutu {
@@ -120,21 +134,17 @@ h1 { font: 400 clamp(1.9rem, 8.5vw, 3rem)/1.02 "Archivo Black", sans-serif; lett
   .arac input, .arac button { min-height: 36px; }
   .arac button { width: 36px; }
   .arac input { font-size: .92rem; }
-  .tablo { grid-area: 2 / 1 / 3 / 3; justify-self: center; display: grid; gap: var(--bosluk); grid-template-columns: calc(1.25 * var(--k)) repeat(20, var(--k)); grid-auto-rows: var(--k); }
-  .satir { display: contents; }
-  .hucre { grid-row: var(--sat); grid-column: var(--sut); }
-  .donem, .tr-ilk.donem { grid-row: var(--sat); grid-column: 1; margin: 0; padding-right: 6px; align-self: center; text-align: right; font-size: clamp(7.5px, .19 * var(--k), 1.1rem); line-height: 1.12; }
-  .donem span { display: block; margin: 0; font-size: .92em; }
-  .tr-ilk { translate: 0 8px; }
-  .tablo { padding-bottom: 8px; }
+  .tablo { grid-area: 2 / 1 / 3 / 3; justify-self: center; }
   .kutu .yil { font-size: max(8px, 15cqi); }
   .kutu .ad { font-size: min(15.5cqi, 155cqi / var(--harf)); }
 }
 /* Kutu çok daralınca ad sığmaz: simge ve yıl kalır, ad karta basınca görülür. */
-@container (max-width: 43px) { .kutu .ad { display: none; } .kutu b { font-size: 43cqi; } .kutu .yil { font-size: 8px; letter-spacing: -.02em; } }
+@container (max-width: 41px) { .kutu .ad { display: none; } .kutu b { font-size: 43cqi; } .kutu .yil { font-size: 8px; letter-spacing: -.02em; } }
 @container (max-width: 31px) { .kutu { grid-template-rows: 1fr; } .kutu .yil { display: none; } }
 /* Yatay telefon gibi alçak ekranda kare yalnızca genişliğe göre seçilir, sayfa kaydırılır. */
 @media (min-width: 700px) and (max-height: 559.98px) { body { height: auto; } .levha { --k: calc((100vw - 24px - 20 * var(--bosluk)) / 21.25); } }
+/* Dik ekranda (tablet, telefonda masaüstü sitesi) tablo ortada değil üstte durur. */
+@media screen and (min-width: 700px) and (max-aspect-ratio: 1/1) { .levha { align-content: start; } }
 /* Genişlik yetiyorsa başlık, arama ve süzgeç ilk üç satırın ortasındaki 12 kutuluk boşluğa girer. */
 @media (min-width: 1160px) and (min-height: 560px), print {
   .levha {
