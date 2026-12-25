@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>İktisadın Periyodik Tablosu</title>
+<meta name="description" content="Aristoteles'ten bugüne 162 iktisatçı, tek tabloda: her satır bir dönem, her renk bir alan.">
+<meta property="og:title" content="İktisadın Periyodik Tablosu">
+<meta property="og:description" content="Aristoteles'ten bugüne 162 iktisatçı: kim ne savundu, tek tabloda.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://iktisat-periyodik-tablo.celik.dev/">
+<meta property="og:image" content="https://iktisat-periyodik-tablo.celik.dev/onizleme.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#d5e3ea" id="tema-rengi">
+<script>
+// Sayfa çizilmeden seçilir ki açık temadan karanlığa geçiş göz kırpmasın.
+(() => {
+  let t = null;
+  try { t = localStorage.getItem("tema"); } catch {}
+  if (t !== "acik" && t !== "karanlik") t = matchMedia("(prefers-color-scheme: dark)").matches ? "karanlik" : "acik";
+  document.documentElement.dataset.tema = t;
+})();
+</script>
+<link rel="icon" href="simge.svg" type="image/svg+xml">
+<link rel="preload" href="font/archivo-black.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="stil.css?v=d3f5aebe">
+</head>
+<body>
+<svg class="simgeler" aria-hidden="true">
+  <symbol id="i-ara" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></symbol>
+  <symbol id="i-gunes" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></symbol>
+  <symbol id="i-ay" viewBox="0 0 24 24"><path d="M20 14.2A8.3 8.3 0 0 1 9.8 4a8.3 8.3 0 1 0 10.2 10.2z"/></symbol>
+  <symbol id="i-kupa" viewBox="0 0 24 24"><path d="M7 4h10v6a5 5 0 0 1-10 0zM7 6H3.5c0 3.500 1.500 5 3.800 5M17 6h3.500c0 3.500-1.500 5-3.800 5M12 15v4M8 20h8"/></symbol>
+  <symbol id="i-dis" viewBox="0 0 24 24"><path d="M13.5 4H20v6.5M20 4l-9 9M17 14v6H4V7h6"/></symbol>
+  <symbol id="i-sol" viewBox="0 0 24 24"><path d="m14.5 5-7 7 7 7"/></symbol>
+  <symbol id="i-sag" viewBox="0 0 24 24"><path d="m9.5 5 7 7-7 7"/></symbol>
+  <symbol id="i-soru" viewBox="0 0 24 24"><path d="M8.300 9a3.800 3.800 0 1 1 5.600 3.300c-1.300.75-1.900 1.500-1.900 2.900M12 19.300v.1"/></symbol>
+  <symbol id="i-kapat" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+</svg>
+<main>
+  <div class="levha">
+    <header class="baslik">
+      <h1>İktisadın Periyodik Tablosu</h1>
+      <p class="durum" id="durum" role="status"></p>
+      <p>Satır dönemi, renk alanı, köşedeki yıl en önemli eseri gösterir. <span class="ekran">Kutuya bas.</span></p>
+      <div class="suzgec" id="suzgec" role="group" aria-label="Alana göre vurgula"></div>
+    </header>
+    <div class="arac">
+      <label class="ara"><svg class="ikon" aria-hidden="true"><use href="#i-ara"/></svg><input type="search" id="ara" placeholder="İsim ya da konu ara" aria-label="İsim ya da konu ara" autocomplete="off" spellcheck="false"></label>
+      <button type="button" id="bilgi-ac" aria-label="Tablo nasıl okunur?" title="Tablo nasıl okunur?"><svg class="ikon" aria-hidden="true"><use href="#i-soru"/></svg></button>
+      <button type="button" id="tema" aria-label="Karanlık tema" title="Karanlık tema"><svg class="ikon gunes" aria-hidden="true"><use href="#i-gunes"/></svg><svg class="ikon ay" aria-hidden="true"><use href="#i-ay"/></svg></button>
+    </div>
+    <div class="tablo" id="tablo" role="grid" aria-label="İktisatçılar, dönemlere göre"></div>
+  </div>
+  <noscript><p>Tablo JavaScript ile çiziliyor. Görmek için tarayıcında JavaScript'i aç.</p></noscript>
+</main>
+
+<dialog id="kart" closedby="any" aria-labelledby="k-ad">
+  <div class="k-kutu" id="k-kutu">
+    <img id="k-foto" alt="" width="400" height="500">
+    <div class="k-kimlik"><b id="k-simge" aria-hidden="true"></b><p id="k-omur"></p><p id="k-nereli"></p></div>
+  </div>
+  <div class="k-govde">
+    <h2 id="k-ad" tabindex="-1"></h2>
+    <p class="k-ust" id="k-ust"></p>
+    <p class="k-kavram" id="k-kavram"></p>
+    <p class="k-fikir" id="k-fikir"></p>
+    <dl>
+      <div id="k-link-satir"><dt>Daha fazlası</dt><dd id="k-link"></dd></div>
+      <div><dt>En önemli eseri</dt><dd id="k-eser"></dd></div>
+      <div><dt>Dönem</dt><dd id="k-donem"></dd></div>
+      <div id="k-nobel-satir"><dt>Nobel</dt><dd id="k-nobel"></dd></div>
+      <div id="k-odul-satir"><dt>Diğer ödüller</dt><dd id="k-odul"></dd></div>
+    </dl>
+    <p class="k-kaynak" id="k-kaynak"></p>
+  </div>
+  <div class="k-dugme">
+    <button type="button" id="k-once" title="Önceki"><svg class="ikon" aria-hidden="true"><use href="#i-sol"/></svg><span id="k-once-ad"></span></button>
+    <button type="button" id="k-sonra" title="Sonraki"><span id="k-sonra-ad"></span><svg class="ikon" aria-hidden="true"><use href="#i-sag"/></svg></button>
+    <button type="button" id="k-kapat"><svg class="ikon" aria-hidden="true"><use href="#i-kapat"/></svg>Kapat</button>
+  </div>
+</dialog>
+<dialog class="not" id="bilgi" closedby="any" aria-labelledby="bilgi-ad">
+    <button type="button" id="bilgi-kapat" aria-label="Kapat" title="Kapat"><svg class="ikon" aria-hidden="true"><use href="#i-kapat"/></svg></button>
+    <h2 id="bilgi-ad">Tablo nasıl okunur?</h2>
+    <p>Her kutu bir iktisatçıdır. Kutunun rengi alanını, üstündeki yıl en önemli eserinin ilk yayımlandığı yılı gösterir. Kişinin hangi satırda duracağını bu yıl belirler.</p>
+    <p>Aynı satırda yan yana duranlar aynı alandandır. Kimyadakinin aksine sütunların ayrı bir anlamı yoktur.</p>
+    <p>En alttaki satır Türkiye'den iktisatçılara ayrıldı. Daron Acemoğlu ve Dani Rodrik ana tablodadır.</p>
+    <h2>Ödüller ne anlama geliyor?</h2>
+    <dl class="oduller" id="oduller">
+      <div><dt><img src="nobel.webp" alt="" width="22" height="22">Nobel</dt><dd>Köşesinde madalya olan kutular, Alfred Nobel anısına verilen iktisat ödülünü alanlardır. Ödül 1969'da başladı ve yalnızca yaşayanlara verilir. Smith, Marx ya da Keynes bu yüzden alamadı.</dd></div>
+    </dl>
+    <h2>Neden o isim yok?</h2>
+    <p>Önce aramayı dene: Birlikte çalışanlar ve Nobel'i paylaşanlar aynı kartta anılır. Örneğin Amos Tversky, Kahneman'ın kartındadır.</p>
+    <p>İlk dönemlerin isimleri, Alessandro Roncaglia'nın <i lang="en">The Wealth of Ideas</i> adlı iktisat tarihi kitabının bölümleriyle karşılaştırıldı. Satırların yeri sınırlı olduğu için iktisadın sorularını ya da yöntemini değiştirenler öne alındı. Bu, iktisat tarihinin tek doğru özeti değil, olası özetlerinden biridir.</p>
+    <p>Fikrin esin kaynağı, David Marriott Jr.'ın <a href="https://www.davidmarriottjr.com/periodictable" rel="noopener">The Periodic Table of Jazz</a> posteri. Fotoğrafların kaynağı her kişinin kartında yazar. Bir fotoğrafın sahibiysen ve kaldırılmasını istiyorsan <a href="https://celik.dev" rel="noopener">celik.dev</a> üzerinden yazabilirsin.</p>
+</dialog>
+<script src="veri.js?v=cffcf811"></script>
+<script src="nobel.js?v=b7b28504"></script>
+<script src="ek.js?v=b6583f59"></script>
+<script src="uygulama.js?v=9d2a4a5d"></script>
+</body>
+</html>

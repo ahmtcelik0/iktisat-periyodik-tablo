@@ -1,0 +1,6 @@
+{
+  "name": "iktisat-periyodik-tablo",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "." },
+  "routes": [{ "pattern": "iktisat-periyodik-tablo.celik.dev", "custom_domain": true }]
+}
